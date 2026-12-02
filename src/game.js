@@ -32,6 +32,12 @@ function startGame() {
 
   let best = loadBest();
   let timeLeft, started, finished, paused = false, acc = 0, last = performance.now();
+  hud.onStart = () => { if (started || finished) return; started = true; hud.hideOverlay(); try { sound.start(); } catch { /* audio indisponible : la partie continue */ } }; // bouton Jouer
+  hud.sound = sound;
+  // appui bref sur une touche de conduite : lance la partie même si la touche est relâchée avant la trame suivante
+  const DRIVE_KEYS = new Set(['KeyW', 'KeyS', 'KeyA', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space']);
+  let tapStart = false;
+  addEventListener('keydown', (e) => { if (DRIVE_KEYS.has(e.code)) tapStart = true; });
 
   function reset() {
     paused = false;
@@ -51,7 +57,7 @@ function startGame() {
     score.bank();
     const isBest = score.banked > best;
     if (isBest) { best = Math.round(score.banked); saveBest(best); }
-    hud.showEnd(score.banked, best, isBest);
+    hud.showEnd(score.banked, best, isBest, { ...score.stats, time: SCORE.timeLimit });
   }
 
   function onEvent(e) {
@@ -70,6 +76,9 @@ function startGame() {
     last = now;
 
     let inp = input.read();
+    if (inp.pause && hud.subOpen) { hud.back(); inp.pause = false; } // Échap ferme d'abord le sous-écran
+    const drive = inp.throttle > 0 || inp.brake > 0 || inp.steer !== 0 || inp.handbrake || tapStart; // démarrage seulement avec la conduite (Tab ou Entrée ne lancent pas la partie)
+    tapStart = false;
     if (inp.any) sound.start();
     if (inp.toggleMute) sound.toggleMute();
     if (inp.pause && started && !finished) {
@@ -79,7 +88,7 @@ function startGame() {
     }
     if (paused) { if (inp.restart) { paused = false; sound.setPaused(false); reset(); } stage.render(); return; }
     if (inp.restart) reset();
-    else if (!started && !finished && inp.any) { started = true; hud.hideOverlay(); }
+    else if (!started && !finished && !hud.subOpen && drive) { started = true; hud.hideOverlay(); sound.start(); }
     if (inp.toggleDebug) debug.visible = !debug.visible;
     if (finished) inp = IDLE;
 
@@ -115,5 +124,5 @@ function startGame() {
 
   reset();
   requestAnimationFrame(frame);
-  return { car, score, world, stage, rig, reset };
+  return { car, score, world, stage, rig, reset, hud, sound };
 }
