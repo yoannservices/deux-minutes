@@ -30,7 +30,7 @@ Manette supportée.
 
 ## Lancer
 
-Servir le dossier `web/` puis ouvrir `loisirs/drift-zone/index.html` (modules ES : le double-clic ne marche pas) :
+Servir le dossier `web/` puis ouvrir `loisirs/deux-minutes/index.html` (modules ES : le double-clic ne marche pas) :
 
 ```
 npx --yes http-server . -p 5180 -c-1 -o
