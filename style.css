@@ -130,3 +130,8 @@ html #game-loader .gl-error { border-color: var(--brick); color: var(--paper); }
 @media (prefers-reduced-motion: reduce) {
   .popup { animation: none !important; }
 }
+
+/* ---------- 2026-12-11 : sombre, calme, élégant ---------- */
+:root{--mat:#14131a;--mat2:#1d1b25;--paper:#eae6ee;--paper2:#2e2b39;--brick:#a45a74;--mut:#a7a2b3;--mut-p:#a7a2b3;--line:rgba(234,230,238,.16)}
+.cab{border-radius:16px}.cab.sheet{background:var(--mat2);color:var(--paper)}.cab.sheet .seg button{color:var(--paper)}
+.btn{border-radius:999px}

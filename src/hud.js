@@ -60,7 +60,7 @@ class Hud {
 
   // ---- panneau ----
   frame(kicker, content, actions, sheet = false) {
-    return `<header><p class="kicker">${esc(kicker)}</p><h1>${NAME}</h1></header>${content}<div class="actions">${actions}</div>`;
+    return `<header><p class="kicker">${esc(kicker)}</p><h1><small class="genre" style="display:block;font-size:max(14px,.32em);letter-spacing:.04em;line-height:1.6">Drift chrono</small>${NAME}</h1></header>${content}<div class="actions">${actions}</div>`;
   }
   btn(act, label, main = false) { return `<button type="button" class="btn${main ? ' main' : ''}" data-act="${act}">${label}</button>`; }
 

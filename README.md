@@ -1,4 +1,4 @@
-# Deux Minutes
+# Drift chrono – Deux Minutes
 
 Ancien nom : Drift Zone (dossier et clés de sauvegarde inchangés).
 
@@ -30,7 +30,7 @@ Manette supportée.
 
 ## Lancer
 
-Servir le dossier `web/` puis ouvrir `loisirs/deux-minutes/index.html` (modules ES : le double-clic ne marche pas) :
+Servir le dossier `web/` puis ouvrir `loisirs/drift-chrono-deux-minutes/index.html` (modules ES : le double-clic ne marche pas) :
 
 ```
 npx --yes http-server . -p 5180 -c-1 -o
@@ -60,3 +60,7 @@ Résumé de ce que fait le code, tenu à jour à chaque modification : le lire s
 ## Crédits des modèles 3D
 
 Voir `assets/models/CREDITS.md`.
+
+
+## Interface (2026-12-11)
+Thème sombre et calme (bloc daté à la fin de la feuille de style).
